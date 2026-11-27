@@ -60,9 +60,9 @@ Lệnh này ghi lại `summary_grouped.csv` và `aborts_per_transaction.png` tro
 
 ## Kết quả đã kiểm chứng
 
-Kết quả mới nhất trong `results/run_20261127_140014_274030` được chạy trên Windows ngày 27/11/2026; `results/reproduced` là lần chạy lại trước đó. Metadata ghi MongoDB 9.0.8, rs0 một node, và MySQL 8.0.46, InnoDB, `REPEATABLE READ`, `innodb_flush_log_at_trx_commit=1`, `sync_binlog=1`, binary log bật.
+Kết quả dùng trong báo cáo nằm trong `results/run_20261127_140014_274030`, được chạy trên Windows ngày 27/11/2026. Metadata ghi MongoDB 9.0.8, rs0 một node, và MySQL 8.0.46, InnoDB, `REPEATABLE READ`, `innodb_flush_log_at_trx_commit=1`, `sync_binlog=1`, binary log bật.
 
-| Lịch | Kết quả của lần chạy mới nhất |
+| Lịch | Kết quả của lần chạy dùng trong báo cáo |
 |---|---|
 | Atomicity commit/abort | 20/20 lượt đúng trạng thái từng tài khoản và tổng |
 | Tồn kho đồng thời | 10/10 lượt đúng, mỗi lượt 20 client tranh 10 sản phẩm |

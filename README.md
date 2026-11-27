@@ -30,7 +30,6 @@ Nghiên cứu và thực nghiệm cơ chế quản lý giao dịch, kiểm soát
 ├── tong_hop.py                       # Tổng hợp CSV và tạo biểu đồ
 ├── scripts/                          # Script thực nghiệm được tái sử dụng
 └── results/
-    ├── reproduced/                   # Một lần chạy lại trước đó
     └── run_20261127_140014_274030/   # Kết quả dùng trong báo cáo
 ```
 

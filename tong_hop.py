@@ -5,7 +5,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 
 root = Path(__file__).resolve().parent
-folder = Path(sys.argv[1]) if len(sys.argv) > 1 else root / 'results/reproduced'
+folder = Path(sys.argv[1]) if len(sys.argv) > 1 else root / 'results/run_20261127_140014_274030'
 source = folder / 'write_conflict_summary.csv'
 if not source.exists():
     source = folder / 'experiment_5b_summary.csv'
