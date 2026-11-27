@@ -1,0 +1,36 @@
+{
+  "timestamp_local": "2026-11-27T15:48:03.388608",
+  "host": "Windows-11-10.0.26200-SP0",
+  "mongodb_version": "9.0.8",
+  "replica_set": "rs0",
+  "members": [
+    "127.0.0.1:27017"
+  ],
+  "mysql_version_isolation_flush_sync_logbin": [
+    "8.0.46",
+    "REPEATABLE-READ",
+    1,
+    1,
+    1
+  ],
+  "mysql_engines": [
+    [
+      "accounts",
+      "InnoDB"
+    ],
+    [
+      "doctors",
+      "InnoDB"
+    ],
+    [
+      "inventory_olist",
+      "InnoDB"
+    ],
+    [
+      "products",
+      "InnoDB"
+    ]
+  ],
+  "database": "dbms_research_demo",
+  "notes": "E5A/E5B snapshot+majority; MySQL RR; one-node replica set; original E5B workload"
+}

@@ -21,7 +21,8 @@ Nghiên cứu và thực nghiệm cơ chế quản lý giao dịch, kiểm soát
 ├── HUONG_DAN.md                      # Hướng dẫn chi tiết và kết quả
 ├── requirements.txt                  # Phiên bản các thư viện Python
 ├── setup_demo.py                     # Tạo và đặt lại dữ liệu thí nghiệm
-├── demo_menu.py                      # Chọn từng kịch bản để demo
+├── demo_01_atomicity.py ... demo_08_cho_khoa_mysql.py  # Demo riêng
+├── demo_common.py                    # Hàm dùng chung cho các demo
 ├── demo.py                           # Demo write skew trên hai DBMS
 ├── run_research.py                   # Chạy bộ kịch bản chính
 ├── mysql_isolation.py                # Write skew với bốn mức isolation
@@ -48,15 +49,9 @@ py -3.14 -m venv .venv
 
 Nếu máy đã có môi trường phù hợp, có thể dùng đường dẫn Python của môi trường đó thay cho `.\.venv\Scripts\python.exe` trong các lệnh dưới đây.
 
-## Demo từng kịch bản
+## Demo từng kịch bản bằng file riêng
 
-Trên máy đã cài đủ thư viện và khởi động hai DBMS, chạy:
-
-```powershell
-.\.venv\Scripts\python.exe .\demo_menu.py
-```
-
-Nhập mật khẩu MySQL khi được hỏi. Chọn các mục 1–8 để lần lượt chạy commit/rollback, tồn kho, tăng đồng thời, đọc trước commit, write skew, bốn mức isolation MySQL, tranh chấp ghi/retry và chờ khóa MySQL. Nhập `0` để thoát. Mỗi lần chọn là một lần demo riêng; mục 8 chạy 5 lượt và hỏi lại mật khẩu. Menu tự chuẩn bị dữ liệu thí nghiệm khi khởi động, nên chỉ sử dụng database `dbms_research_demo` cho mục đích này.
+Chạy trực tiếp `demo_01_atomicity.py` đến `demo_08_cho_khoa_mysql.py`; mỗi file hiển thị tiến trình, thời gian và kết quả mà không ghi log/CSV. Xem [hướng dẫn từng lệnh và cách chuẩn bị](HUONG_DAN_DEMO_TRUC_TIEP.md). Cần giữ `demo_common.py` và `scripts/` cùng bộ dự án.
 
 ## Demo riêng write skew
 

@@ -46,7 +46,6 @@ SUMMARY_FILE = os.path.join(
     RAW_DIR, "experiment_5b_summary.csv"
 )
 
-os.makedirs(RAW_DIR, exist_ok=True)
 
 
 def backoff(retry_number):
@@ -321,7 +320,7 @@ def mysql_worker(barrier, worker_id, concurrency, repeat, password):
 
 
 def run_workload(dbms, concurrency, repeat, client=None,
-                 password=None):
+                 password=None, verbose=True):
 
     if dbms == "MongoDB":
         collection = client[MONGO_DB][MONGO_COLLECTION]
@@ -424,15 +423,16 @@ def run_workload(dbms, concurrency, repeat, client=None,
         result["final_stock"] = final_stock
         result["correct"] = correct
 
-    print(
-        f"{dbms} | Clients={concurrency} | Run={repeat}/{REPEATS} "
-        f"| commits={commits}/{concurrency} "
-        f"| aborts={aborts} | retries={retries} "
-        f"| stock={final_stock}/{expected_stock} "
-        f"| correct={correct} "
-        f"| median_write_commit={median_latency:.3f} ms "
-        f"| wall={wall_ms:.3f} ms"
-    )
+    if verbose:
+        print(
+            f"{dbms} | Clients={concurrency} | Run={repeat}/{REPEATS} "
+            f"| commits={commits}/{concurrency} "
+            f"| aborts={aborts} | retries={retries} "
+            f"| stock={final_stock}/{expected_stock} "
+            f"| correct={correct} "
+            f"| median_write_commit={median_latency:.3f} ms "
+            f"| wall={wall_ms:.3f} ms"
+        )
 
     errors = [r["error"] for r in results if r["error"]]
     for error in errors[:3]:
@@ -442,6 +442,7 @@ def run_workload(dbms, concurrency, repeat, client=None,
 
 
 def main():
+    os.makedirs(RAW_DIR, exist_ok=True)
     password = getpass("MySQL password: ")
 
     client = MongoClient(MONGO_URI)
