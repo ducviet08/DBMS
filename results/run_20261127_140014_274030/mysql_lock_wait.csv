@@ -1,0 +1,6 @@
+﻿repeat,blocked_before_release,status,update_wait_ms,final_balance,correct,error
+1,True,COMMIT,204.789,10002,True,
+2,True,COMMIT,207.942,10002,True,
+3,True,COMMIT,205.469,10002,True,
+4,True,COMMIT,207.949,10002,True,
+5,True,COMMIT,205.094,10002,True,

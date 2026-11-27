@@ -1,0 +1,11 @@
+﻿timestamp,dbms,clients,initial_stock,success_count,failure_count,error_count,final_stock,elapsed_ms,throughput_requests_per_sec,negative_stock,passed,errors,repeat
+2026-11-27T14:00:15,MongoDB,20,10,10,10,0,0,259.152,77.175,False,True,,1
+2026-11-27T14:00:15,MongoDB,20,10,10,10,0,0,249.86,80.045,False,True,,2
+2026-11-27T14:00:15,MongoDB,20,10,10,10,0,0,208.702,95.83,False,True,,3
+2026-11-27T14:00:16,MongoDB,20,10,10,10,0,0,504.73,39.625,False,True,,4
+2026-11-27T14:00:16,MongoDB,20,10,10,10,0,0,213.59,93.637,False,True,,5
+2026-11-27T14:00:16,MySQL,20,10,10,10,0,0,166.974,119.779,False,True,,1
+2026-11-27T14:00:16,MySQL,20,10,10,10,0,0,164.25,121.766,False,True,,2
+2026-11-27T14:00:17,MySQL,20,10,10,10,0,0,155.169,128.892,False,True,,3
+2026-11-27T14:00:17,MySQL,20,10,10,10,0,0,230.445,86.788,False,True,,4
+2026-11-27T14:00:17,MySQL,20,10,10,10,0,0,181.231,110.356,False,True,,5
