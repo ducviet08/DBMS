@@ -17,6 +17,16 @@ Trên máy khác, cài Python và các thư viện trong `requirements.txt`, tha
 
 Script chạy commit/abort, cập nhật tồn kho, tăng đồng thời, đọc trong khi giao dịch khác chưa commit, write skew và write conflict. Các script gốc được tái sử dụng từ `scripts/`. Xem thông báo lỗi và CSV nếu một lượt thất bại; không coi việc tiến trình kết thúc là bằng chứng mọi transaction đều đúng nếu chưa xem từng kết quả.
 
+## Demo từng kịch bản
+
+Mở PowerShell tại thư mục bộ thực nghiệm và dùng đường dẫn Python trong phần chuẩn bị:
+
+```powershell
+& $python .\demo_menu.py
+```
+
+Nhập mật khẩu MySQL khi được hỏi; chọn một mục bằng số rồi nhấn Enter. Menu gồm: 1 commit/rollback, 2 tồn kho, 3 tăng đồng thời, 4 đọc trước commit, 5 write skew, 6 bốn mức isolation MySQL, 7 tranh chấp ghi/retry và 8 chờ khóa. Chọn `0` để thoát. Mỗi mục chạy riêng; mục 8 chạy 5 lượt và hỏi lại mật khẩu. Menu tự chuẩn bị và đặt lại dữ liệu trong `dbms_research_demo`, không sửa dữ liệu Olist. Không chạy đồng thời các phiên demo trên cùng database.
+
 ## Demo trực tiếp: write skew (2–3 phút)
 
 Chuẩn bị dữ liệu demo (thao tác này cũng đặt lại các bản ghi thí nghiệm trong `dbms_research_demo`):
