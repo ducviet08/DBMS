@@ -71,7 +71,7 @@ def run(case):
         elif case == 'tang_dong_thoi':
             mod = load('experiment_3_concurrent_write')
             print('Ban đầu 10000; mỗi client cộng 10.', flush=True)
-            for n in (2, 10, 25, 50, 100):
+            for n in (2, 5, 10, 20, 50, 100):
                 print(f'\n--- {n} client ---', flush=True)
                 for system in ('MongoDB', 'MySQL'):
                     r = timed(system, lambda: mod.run_round(system, n, 1, password))
@@ -101,7 +101,7 @@ def run(case):
             mod = load('experiment_5b_write_conflict')
             mod.REPEATS = 1
             print('Cùng đọc rồi tăng một record. Abort đếm theo lần thử, không phải thất bại cuối.', flush=True)
-            for n in (2, 10, 25, 50, 100):
+            for n in (2, 5, 10, 20, 50, 100):
                 print(f'\n--- {n} client ---', flush=True)
                 for system in ('MongoDB', 'MySQL'):
                     _, r = timed(system, lambda: mod.run_workload(system, n, 1, client=mongo, password=password, verbose=False))

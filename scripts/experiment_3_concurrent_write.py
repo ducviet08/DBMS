@@ -21,7 +21,7 @@ DATABASE = "dbms_experiment"
 ACCOUNT_ID = "A"
 INITIAL_BALANCE = 10000
 INCREMENT = 10
-CLIENT_LEVELS = [1, 5, 10, 20, 50, 100]
+CLIENT_LEVELS = [2, 5, 10, 20, 50, 100]
 REPEATS = 5
 
 start_barrier = None

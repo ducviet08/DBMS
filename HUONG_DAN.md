@@ -75,6 +75,8 @@ Kết quả dùng trong báo cáo nằm trong `results/run_20261127_140014_27403
 
 Trong E5B, MongoDB ở 100 client có 4.971 abort/500 giao dịch logic, tức 9,942 abort/giao dịch; MySQL có 0 abort trong lịch này. Đây là số lần thử bị hủy, không phải 994,2% giao dịch thất bại. `worker_elapsed_ms` gồm retry và kết nối; `write_commit_ms` chỉ đo pha ghi/commit thành công. Retry commit khi kết quả commit chưa xác định không nằm trong số retry transaction. E5B dùng một MongoClient chung và kết nối MySQL riêng cho từng worker, nên không dùng số đo đó để xếp hạng hiệu năng. E5B không đo lock wait riêng; phép đo chờ khóa là lịch riêng nói trên. Lỗi MongoDB được đếm theo nhãn transient, không lưu mã lỗi để khẳng định tất cả đều là write conflict.
 
+Các lần chạy mới dùng các mức 2, 5, 10, 20, 50, 100 client cho atomic increment và write conflict. CSV write conflict dùng trong báo cáo cũng có các mức này; riêng CSV atomic increment cũ có mức 1 thay vì mức 2 và được giữ nguyên. Các kịch bản hai transaction và thí nghiệm tồn kho 20 client giữ số client cố định theo thiết kế.
+
 MongoDB E5A/E5B đặt transaction-level `snapshot` và `majority`; các script khác có thể dùng mặc định. `majority` trên replica set một node không chứng minh chịu lỗi mất node. Read concern không tương đương trực tiếp isolation level. Những kết quả này không chứng minh độ bền khi mất điện hoặc failover.
 
 ## Gợi ý 15 phút và nguồn

@@ -23,11 +23,11 @@ Nếu đang dùng Command Prompt (dấu nhắc kết thúc bằng `>`), có th�
 |---|---|
 | `& $python .\demo_01_atomicity.py` | Chuyển tiền commit và abort; so sánh số dư từng tài khoản trước/sau. |
 | `& $python .\demo_02_ton_kho.py` | 20 client tranh 10 sản phẩm; xem số thành công, lỗi và tồn kho cuối. |
-| `& $python .\demo_03_tang_dong_thoi.py` | Chạy lần lượt 2, 10, 25, 50, 100 client; xem số dư thực tế và kỳ vọng. |
+| `& $python .\demo_03_tang_dong_thoi.py` | Chạy lần lượt 2, 5, 10, 20, 50, 100 client; xem số dư thực tế và kỳ vọng. |
 | `& $python .\demo_04_doc_chua_commit.py` | Reader đọc trong khi writer chưa commit; xem giá trị reader nhìn thấy. |
 | `& $python .\demo_05_write_skew.py` | Hai bác sĩ cùng đọc rồi nghỉ; xem trạng thái từng transaction và số bác sĩ còn trực. |
 | `& $python .\demo_06_isolation_mysql.py` | Chạy cùng lịch bác sĩ một lượt tại từng mức cô lập MySQL; xem commit, abort và mã lỗi. |
-| `& $python .\demo_07_write_conflict.py` | Chạy lần lượt 2, 10, 25, 50, 100 client; xem commit, abort theo lần thử, retry và tồn kho cuối. |
+| `& $python .\demo_07_write_conflict.py` | Chạy lần lượt 2, 5, 10, 20, 50, 100 client; xem commit, abort theo lần thử, retry và tồn kho cuối. |
 | `& $python .\demo_08_cho_khoa_mysql.py` | T1 cố ý giữ khóa khoảng 200 ms; quan sát T2 đợi, thời gian UPDATE và giá trị cuối. |
 
 Các thời gian `[Đang thực hiện ... Hoàn tất]` là thời gian chạy hàm demo, có thể bao gồm đặt lại và đọc dữ liệu; không dùng trực tiếp để so sánh hiệu năng tổng quát. Số abort ở write conflict tính theo **lần thử**, không phải số giao dịch logic thất bại cuối cùng. Kết quả có thể khác nếu môi trường hoặc lịch chạy thay đổi.

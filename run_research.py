@@ -101,7 +101,7 @@ def main():
         e3 = importlib.import_module('experiment_3_concurrent_write')
         e3.DATABASE = DB
         rows = [e3.run_round(system, clients, repeat, password)
-                for system in ('MongoDB', 'MySQL') for clients in (1, 5, 10, 20, 50, 100)
+                for system in ('MongoDB', 'MySQL') for clients in (2, 5, 10, 20, 50, 100)
                 for repeat in range(1, 6)]
         write_csv(out / 'concurrent_increment.csv', rows)
         all_passed = all_passed and all(r['passed'] for r in rows)
